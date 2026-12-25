@@ -1,1 +1,1 @@
-export * from './TheHeader';
+export * from './ui/TheHeader';

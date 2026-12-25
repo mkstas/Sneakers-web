@@ -1,6 +1,6 @@
-import { Product } from '@/entities/product';
 import { FC } from 'react';
-import { http } from '@/shared/http';
+import { http } from '@/shared/lib/http';
+import { Product } from '@/entities/product';
 import { ProductCard } from './ProductCard';
 
 export const TheProducts: FC = async () => {

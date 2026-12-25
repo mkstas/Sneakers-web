@@ -2,7 +2,7 @@ import { FC } from 'react';
 import { HeartIcon, LucideIcon, ShoppingCartIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CART, FAVOURITES, HOME } from '@/shared/routes';
+import { CART, FAVOURITES, HOME } from '@/shared/lib/conf';
 
 type MenuItem = {
   href: string;
