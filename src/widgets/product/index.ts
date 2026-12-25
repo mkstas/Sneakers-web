@@ -1,2 +1,2 @@
-export * from './ProductCard';
-export * from './ProductCardSkeletion';
+export * from './ui/TheProducts';
+export * from './ui/TheProductsLoading';
