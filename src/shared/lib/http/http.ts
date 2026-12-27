@@ -13,11 +13,16 @@ export class HttpError {
 }
 
 export const http = async <T>(path: string, options: HttpOptions = {}): Promise<T> => {
-  const { body, ...rest } = options;
+  const { body, headers, ...rest } = options;
 
   const response = await fetch(`http://127.0.0.1:8080/api/v1/${path}`, {
-    body: body !== undefined ? JSON.stringify(body) : null,
     ...rest,
+    headers: {
+      ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
+      ...headers,
+    },
+    credentials: 'include',
+    body: body !== undefined ? JSON.stringify(body) : null,
   });
 
   if (!response.ok) {
