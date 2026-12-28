@@ -18,13 +18,14 @@ type Props = PropsWithChildren &
     variant?: keyof typeof variants;
   };
 
-export const Button: FC<Props> = ({ children, size = 'md', variant = 'primary', ...rest }) => {
+export const Button: FC<Props> = ({ children, size = 'md', variant = 'primary', className, ...rest }) => {
   return (
     <button
       className={cn(
         'rounded-xl font-medium transition-all not-disabled:cursor-pointer not-disabled:active:translate-y-0.5',
         sizes[size],
         variants[variant],
+        className,
       )}
       {...rest}
     >
