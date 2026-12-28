@@ -1,6 +1,6 @@
 import { FC } from 'react';
 import Image from 'next/image';
-import { AddToCartButton } from '@/features/add-to-cart';
+import { CreateCartItemButton } from '@/features/create-cart-item';
 
 type Props = {
   productId: string;
@@ -26,7 +26,7 @@ export const ProductCard: FC<Props> = ({ productId, name, price, imageUrl }) => 
           <div className='text-sm text-slate-500'>Цена:</div>
           <div className='font-bold'>{price.toLocaleString('ru')} руб.</div>
         </div>
-        <AddToCartButton productId={productId} />
+        <CreateCartItemButton productId={productId} />
       </div>
     </article>
   );
