@@ -1,11 +1,12 @@
 'use client';
 
 import { FC } from 'react';
-import { ChevronLeft, TrashIcon } from 'lucide-react';
+import { ChevronLeft } from 'lucide-react';
 import Image from 'next/image';
 import { useRouter } from 'next/navigation';
 import { Button } from '@/shared/ui';
 import { useCart } from '@/entities/cart';
+import { RemoveCartItemButton } from '@/features/remove-cart-item';
 
 export const TheCartList: FC = () => {
   const router = useRouter();
@@ -53,9 +54,7 @@ export const TheCartList: FC = () => {
               <h3 className='text-sm font-medium'>{item.name}</h3>
               <div className='font-bold'>{item.price.toLocaleString('ru')} руб.</div>
             </div>
-            <button className='cursor-pointer rounded-xl p-2 transition-all hover:bg-red-100 active:translate-y-0.5'>
-              <TrashIcon size={16} className='text-red-500' />
-            </button>
+            <RemoveCartItemButton itemId={item.id} />
           </article>
         ))}
       </div>

@@ -36,5 +36,7 @@ export const http = async <T>(path: string, options: HttpOptions = {}): Promise<
     ]);
   }
 
-  return (await response.json()) as T;
+  const text = await response.text();
+
+  return text ? (JSON.parse(text) as T) : (undefined as T);
 };

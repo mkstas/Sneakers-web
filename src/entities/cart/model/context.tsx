@@ -13,6 +13,7 @@ type CartContextValue = {
   items: CartItem[];
   addProductToCart: (product: Product) => void;
   removeProductFromCart: (productId: string) => void;
+  removeProductCart: () => void;
 };
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -25,6 +26,7 @@ export const CartContextProvider: FC<PropsWithChildren> = ({ children }) => {
 
   const addProductToCart = (product: Product) => setItems(prev => [...prev, product]);
   const removeProductFromCart = (productId: string) => setItems(items.filter(i => i.id !== productId));
+  const removeProductCart = () => setItems([]);
 
   useEffect(() => {
     getCart()
@@ -47,6 +49,7 @@ export const CartContextProvider: FC<PropsWithChildren> = ({ children }) => {
         items,
         addProductToCart,
         removeProductFromCart,
+        removeProductCart,
       }}
     >
       {children}
