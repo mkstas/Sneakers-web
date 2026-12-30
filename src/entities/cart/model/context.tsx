@@ -1,7 +1,7 @@
 'use client';
 
 import { createContext, FC, PropsWithChildren, useContext, useEffect, useState } from 'react';
-import { HttpError } from '@/shared/lib/http';
+import { HttpError } from '@/shared/api';
 import { Product } from '@/entities/product';
 import { getCart } from '../api/getCart';
 import { CartItem } from './typecode';

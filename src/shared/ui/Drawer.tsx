@@ -23,7 +23,7 @@ export const Drawer: FC<Props> = ({ children, label }) => {
             <XIcon onClick={() => router.back()} size={16} />
           </button>
         </div>
-        <div className='flex-1'>{children}</div>
+        <div className='flex min-h-0 flex-1 flex-col gap-4'>{children}</div>
       </section>
     </div>
   );

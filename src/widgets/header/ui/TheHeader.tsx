@@ -1,32 +1,13 @@
 import { FC } from 'react';
-import { HeartIcon, LucideIcon, ShoppingCartIcon } from 'lucide-react';
 import Image from 'next/image';
 import Link from 'next/link';
-import { CART, FAVOURITES, HOME } from '@/shared/lib/conf';
-
-type MenuItem = {
-  href: string;
-  label: string;
-  icon: LucideIcon;
-};
-
-const menuItems: MenuItem[] = [
-  {
-    href: CART,
-    label: 'Корзина',
-    icon: ShoppingCartIcon,
-  },
-  {
-    href: FAVOURITES,
-    label: 'Избранное',
-    icon: HeartIcon,
-  },
-];
+import { ROUTES } from '@/shared/config';
+import { menuItems } from '../model/menu-items';
 
 export const TheHeader: FC = () => {
   return (
     <header className='flex items-center justify-between gap-6 border-b border-slate-200 p-4 sm:p-8'>
-      <Link href={HOME} className='flex items-center gap-4'>
+      <Link href={ROUTES.HOME} className='flex items-center gap-4'>
         <Image src='/static/icons/logo.png' alt='' width={40} height={40} />
         <div>
           <h1 className='text-xl leading-6 font-bold'>SNEAKERS</h1>

@@ -1,4 +1,4 @@
-import { http } from '@/shared/lib/http';
+import { http } from '@/shared/api';
 import { CartItem } from '../model/typecode';
 
 export const createCartItem = async (productId: string): Promise<CartItem> => {

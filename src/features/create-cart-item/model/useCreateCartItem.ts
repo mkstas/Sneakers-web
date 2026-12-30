@@ -1,7 +1,7 @@
 'use client';
 
 import { useCallback, useState } from 'react';
-import { HttpError } from '@/shared/lib/http';
+import { HttpError } from '@/shared/api';
 import { createCart, createCartItem, useCart } from '@/entities/cart';
 
 export const useCreateCartItem = (productId: string) => {

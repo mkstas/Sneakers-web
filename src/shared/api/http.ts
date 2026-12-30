@@ -1,3 +1,5 @@
+import { API_URL } from '@/shared/config';
+
 type HttpOptions = Omit<RequestInit, 'body'> & {
   body?: unknown;
 };
@@ -15,7 +17,7 @@ export class HttpError {
 export const http = async <T>(path: string, options: HttpOptions = {}): Promise<T> => {
   const { body, headers, ...rest } = options;
 
-  const response = await fetch(`http://127.0.0.1:8080/api/v1/${path}`, {
+  const response = await fetch(`${API_URL}/${path}`, {
     ...rest,
     headers: {
       ...(body !== undefined ? { 'Content-Type': 'application/json' } : {}),
