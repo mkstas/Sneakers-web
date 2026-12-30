@@ -1,7 +1,7 @@
 'use client';
 
 import { ButtonHTMLAttributes, FC } from 'react';
-import { LoaderCircleIcon, PlusCircleIcon } from 'lucide-react';
+import { LoaderCircleIcon } from 'lucide-react';
 import { Button } from '@/shared/ui';
 import { useCart } from '@/entities/cart';
 import { useCreateCartItem } from '../model/useCreateCartItem';
@@ -24,8 +24,7 @@ export const CreateCartItemButton: FC<Props> = ({ productId }) => {
       disabled={isLoading || isLoadingCart}
       className='flex items-center justify-center gap-2'
     >
-      <span>В корзину</span>
-      {isLoadingCart ? <LoaderCircleIcon className='animate-spin' size={16} /> : <PlusCircleIcon size={16} />}
+      {isLoadingCart ? <LoaderCircleIcon className='animate-spin' size={20} /> : <span>В корзину</span>}
     </Button>
   );
 };

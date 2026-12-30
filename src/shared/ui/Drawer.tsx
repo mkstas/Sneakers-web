@@ -19,8 +19,11 @@ export const Drawer: FC<Props> = ({ children, label }) => {
       >
         <div className='flex items-center justify-between'>
           <h2 className='text-xl font-bold'>{label}</h2>
-          <button className='cursor-pointer rounded-xl p-2 transition-all hover:bg-slate-200 active:translate-y-0.5'>
-            <XIcon onClick={() => router.back()} size={16} />
+          <button
+            onClick={() => router.back()}
+            className='cursor-pointer rounded-xl p-2 transition-all hover:bg-slate-200 active:translate-y-0.5'
+          >
+            <XIcon size={16} />
           </button>
         </div>
         <div className='flex min-h-0 flex-1 flex-col gap-4'>{children}</div>

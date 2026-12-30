@@ -12,7 +12,7 @@ export const TheProducts: FC = async () => {
       {products?.map(item => (
         <article
           key={item.id}
-          className='flex flex-col gap-2 overflow-hidden rounded-4xl border border-slate-200 p-3 sm:p-6'
+          className='flex flex-col gap-2 overflow-hidden rounded-4xl border border-slate-200 p-3 transition-colors hover:border-lime-600 sm:p-6'
         >
           <Image
             src={`/static/images/${item.imageUrl}`}

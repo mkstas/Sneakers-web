@@ -1,6 +1,7 @@
 'use client';
 
 import { FC } from 'react';
+import { ChevronRight } from 'lucide-react';
 import { Button } from '@/shared/ui';
 import { useCart } from '@/entities/cart';
 
@@ -11,13 +12,13 @@ export const TheCartTotal: FC = () => {
 
   if (isLoading) {
     return (
-      <div className='animate-pulse space-y-4'>
+      <div className='space-y-4'>
         <div className='flex gap-2'>
-          <div>Итого:</div>
+          <div className='text-lg font-bold'>Итого:</div>
           <div className='mb-1 flex-1 border-b border-dashed border-b-slate-200' />
-          <div className='h-4 w-24 rounded-md bg-slate-200' />
+          <div className='h-5 w-24 animate-pulse rounded-md bg-slate-200' />
         </div>
-        <div className='h-12 rounded-xl bg-slate-200' />
+        <div className='h-12 animate-pulse rounded-xl bg-slate-200' />
       </div>
     );
   }
@@ -25,13 +26,14 @@ export const TheCartTotal: FC = () => {
   if (items.length !== 0) {
     return (
       <div className='space-y-4'>
-        <div className='flex gap-2'>
+        <div className='flex items-end gap-2 text-lg font-bold'>
           <div>Итого:</div>
           <div className='mb-1 flex-1 border-b border-dashed border-b-slate-200' />
-          <div className='font-bold'>{total.toLocaleString('ru')} руб.</div>
+          <div>{total.toLocaleString('ru')} руб.</div>
         </div>
-        <Button size='lg' className='w-full'>
-          Оформить заказ
+        <Button size='lg' className='group flex w-full items-center justify-center gap-6'>
+          <span>Оформить заказ</span>
+          <ChevronRight className='transition-transform group-hover:translate-x-1' size={20} />
         </Button>
       </div>
     );
