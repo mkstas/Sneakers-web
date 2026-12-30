@@ -1,5 +1,5 @@
+import '@/app/main.css';
 import { Noto_Sans } from 'next/font/google';
-import './globals.css';
 
 const notoSans = Noto_Sans({ subsets: ['latin'], variable: '--font-sans' });
 
